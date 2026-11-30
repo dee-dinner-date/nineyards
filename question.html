@@ -73,8 +73,12 @@ h1{margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp
  <div class="cover-inner">
   <div class="eyebrow">One more thing</div>
   <div class="gold-rule"></div>
-  <div class="for">Dee,</div>
-  <button class="btn open-btn" id="open" type="button">Tap to open</button>
+  <form id="gate" autocomplete="off" style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
+   <label for="pw" style="font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#E6D9C8">Type your name to open</label>
+   <input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="width:min(260px,100%);min-height:52px;box-sizing:border-box;padding:0 20px;border-radius:999px;border:1px solid #D8C79A;background:rgba(246,238,227,.96);color:#1F2B1A;text-align:center;font-size:16px;font-family:'Inter',sans-serif">
+   <button class="btn open-btn" type="submit">Open</button>
+   <div id="hint" role="status" style="min-height:20px;font-size:14px;color:#E6D9C8"></div>
+  </form>
  </div>
 </div>
 <div class="invitation-shell ask" id="invite" hidden>
@@ -86,7 +90,7 @@ h1{margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp
   <section class="hero" aria-labelledby="question-title">
    <div class="name">Dee,</div>
    <h1 id="question-title">Will you<br>be my<br>partner?</h1>
-   <div class="tagline">I’ve really enjoyed getting to know you.</div>
+   <div class="tagline">I choose you, and I’d like to keep choosing you.</div>
   </section>
   <section class="details" aria-label="Your answer">
    <div class="question">Take your time</div>
@@ -99,12 +103,15 @@ h1{margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp
  </main>
 </div>
 <script>
-document.getElementById('open').addEventListener('click',function(){
+document.getElementById('gate').addEventListener('submit',function(e){
+ e.preventDefault();
+ var v=document.getElementById('pw').value.trim().toLowerCase();
+ if(v!=='dee'){document.getElementById('hint').textContent='Not quite. Try again.';return}
  var c=document.getElementById('cover'),i=document.getElementById('invite');
  i.hidden=false;c.classList.add('hide');window.scrollTo(0,0);
  setTimeout(function(){c.style.display='none'},650);
  var a=document.querySelector('.music');
- try{var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+ try{var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(err){}
 });
 </script>
 </body>
