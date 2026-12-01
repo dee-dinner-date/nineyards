@@ -106,7 +106,7 @@ h1{margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp
 document.getElementById('gate').addEventListener('submit',function(e){
  e.preventDefault();
  var v=document.getElementById('pw').value.trim().toLowerCase();
- if(v!=='dee'){document.getElementById('hint').textContent='Not quite. Try again.';return}
+ if(v!=='dee'){window._t=(window._t||0)+1;document.getElementById('hint').textContent=window._t<2?'Not quite, but you’re close 💛 Try once more.':'Hint: it’s the short, sweet name I call you.';return}
  var c=document.getElementById('cover'),i=document.getElementById('invite');
  i.hidden=false;c.classList.add('hide');window.scrollTo(0,0);
  setTimeout(function(){c.style.display='none'},650);
